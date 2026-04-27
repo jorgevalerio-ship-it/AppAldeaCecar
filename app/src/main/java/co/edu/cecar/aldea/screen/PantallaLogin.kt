@@ -3,6 +3,7 @@ package co.edu.cecar.aldea.screen
 
 
 import android.R.attr.enabled
+import android.content.Context
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 
@@ -39,6 +40,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.edit
 import co.edu.cecar.aldea.R
 import co.edu.cecar.aldea.validaciones.validarusuario
 
@@ -52,6 +54,7 @@ fun PantallaLogin(
     var usuarioState by remember { mutableStateOf("") }
     var contrasenaState by remember { mutableStateOf("") }
 
+    val context = LocalContext.current
     var  error by remember { mutableStateOf("") }
 
     
@@ -125,6 +128,14 @@ fun PantallaLogin(
 
             onClick = {
                 if (validarusuario(usuarioState)){
+                    val  prefs  = context.getSharedPreferences("Aldea", Context.MODE_PRIVATE)
+                    prefs.edit() {
+                        putBoolean("Logeado",true)
+                    }
+
+
+
+
                     navegarAPantallaInicio()
                 }else{
                     error = "el usurio debe ser el correo institucional"

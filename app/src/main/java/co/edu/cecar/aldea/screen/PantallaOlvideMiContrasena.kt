@@ -27,6 +27,7 @@ import co.edu.cecar.aldea.validaciones.validarusuario
 @Composable
 fun PantallaOlvideMiContrasena(
     NavegarPantallaLogin: () -> Unit
+
 ){
 
     var usuarioState by remember { mutableStateOf("") }
